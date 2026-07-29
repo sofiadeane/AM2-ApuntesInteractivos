@@ -132,9 +132,9 @@
         <div class="mini-quiz">
           <p class="mini-quiz-q">Tenés z acotada así: A(x,y) ≤ z ≤ B(x,y), y no sabés cuál es la proyección D. ¿Qué es lo primero que deberías analizar?</p>
           <div class="quiz-options">
-            <div class="quiz-opt" onclick="miniQuizAnswer(this,false,'Sin la proyección D no podés armar los límites de las otras dos variables: hace falta encontrarla antes, no después.')">Plantear la integral triple directamente, la proyección se ve al final</div>
-            <div class="quiz-opt" onclick="miniQuizAnswer(this,true,'Exacto: esa desigualdad, sin z, es justo la condición de existencia y define toda la proyección D (no sólo su borde).')">Que A(x,y) ≤ B(x,y): esa desigualdad sin z define la proyección</div>
-            <div class="quiz-opt" onclick="miniQuizAnswer(this,false,'Igualar A(x,y)=B(x,y) te da solo el borde (una curva), no la región completa de la proyección.')">Igualar A(x,y) = B(x,y) y quedarme con esa curva</div>
+            <button type="button" class="quiz-opt" onclick="miniQuizAnswer(this,false,'Sin la proyección D no podés armar los límites de las otras dos variables: hace falta encontrarla antes, no después.')">Plantear la integral triple directamente, la proyección se ve al final</button>
+            <button type="button" class="quiz-opt" onclick="miniQuizAnswer(this,true,'Exacto: esa desigualdad, sin z, es justo la condición de existencia y define toda la proyección D (no sólo su borde).')">Que A(x,y) ≤ B(x,y): esa desigualdad sin z define la proyección</button>
+            <button type="button" class="quiz-opt" onclick="miniQuizAnswer(this,false,'Igualar A(x,y)=B(x,y) te da solo el borde (una curva), no la región completa de la proyección.')">Igualar A(x,y) = B(x,y) y quedarme con esa curva</button>
           </div>
           <p class="mini-quiz-feedback" hidden></p>
         </div>
@@ -179,9 +179,9 @@
         <div class="mini-quiz">
           <p class="mini-quiz-q">¿Qué condición aparece por transitividad en -x &lt; y &lt; x?</p>
           <div class="quiz-options">
-            <div class="quiz-opt" onclick="miniQuizAnswer(this,false,'y no queda fija en 0: sigue siendo una variable que recorre el intervalo (-x, x). Lo que se deduce es una condición sobre x, no sobre y.')">y = 0</div>
-            <div class="quiz-opt" onclick="miniQuizAnswer(this,true,'Sí: comparando los extremos -x y x (salteando la y del medio) se deduce -x<x, es decir x>0, aunque el enunciado no lo diga explícitamente.')">x > 0</div>
-            <div class="quiz-opt" onclick="miniQuizAnswer(this,false,'Esa desigualdad no sale de comparar -x con x: fijate de nuevo qué pasa si sumás los dos extremos de la cadena en vez de compararlos.')">x + y > 0</div>
+            <button type="button" class="quiz-opt" onclick="miniQuizAnswer(this,false,'y no queda fija en 0: sigue siendo una variable que recorre el intervalo (-x, x). Lo que se deduce es una condición sobre x, no sobre y.')">y = 0</button>
+            <button type="button" class="quiz-opt" onclick="miniQuizAnswer(this,true,'Sí: comparando los extremos -x y x (salteando la y del medio) se deduce -x<x, es decir x>0, aunque el enunciado no lo diga explícitamente.')">x > 0</button>
+            <button type="button" class="quiz-opt" onclick="miniQuizAnswer(this,false,'Esa desigualdad no sale de comparar -x con x: fijate de nuevo qué pasa si sumás los dos extremos de la cadena en vez de compararlos.')">x + y > 0</button>
           </div>
           <p class="mini-quiz-feedback" hidden></p>
         </div>
@@ -221,9 +221,9 @@
         <div class="mini-quiz">
           <p class="mini-quiz-q">En D = {(x,y): |x| &lt; √(y+3)}, ¿qué restricción aparece únicamente por una cuestión de dominio (no de la desigualdad con x)?</p>
           <div class="quiz-options">
-            <div class="quiz-opt" onclick="miniQuizAnswer(this,false,'La raíz no le pide nada al signo de x: lo que exige es que su propio radicando (y+3) no sea negativo.')">x ≥ 0</div>
-            <div class="quiz-opt" onclick="miniQuizAnswer(this,true,'Correcto: la raíz exige que el radicando sea no negativo, y eso da y ≥ -3, sin importar qué valga x.')">y ≥ -3</div>
-            <div class="quiz-opt" onclick="miniQuizAnswer(this,false,'El signo quedó invertido: la raíz pide que y+3 no sea negativo, o sea y≥-3, no y≤-3.')">y ≤ -3</div>
+            <button type="button" class="quiz-opt" onclick="miniQuizAnswer(this,false,'La raíz no le pide nada al signo de x: lo que exige es que su propio radicando (y+3) no sea negativo.')">x ≥ 0</button>
+            <button type="button" class="quiz-opt" onclick="miniQuizAnswer(this,true,'Correcto: la raíz exige que el radicando sea no negativo, y eso da y ≥ -3, sin importar qué valga x.')">y ≥ -3</button>
+            <button type="button" class="quiz-opt" onclick="miniQuizAnswer(this,false,'El signo quedó invertido: la raíz pide que y+3 no sea negativo, o sea y≥-3, no y≤-3.')">y ≤ -3</button>
           </div>
           <p class="mini-quiz-feedback" hidden></p>
         </div>
@@ -271,9 +271,9 @@
         <div class="mini-quiz">
           <p class="mini-quiz-q">En cilíndricas tenés la condición x &gt; 0 del enunciado. ¿A qué se traduce?</p>
           <div class="quiz-options">
-            <div class="quiz-opt" onclick="miniQuizAnswer(this,false,'r ya es siempre ≥0 por construcción: no es r el que aporta el signo de x, sino θ.')">r > 0</div>
-            <div class="quiz-opt" onclick="miniQuizAnswer(this,true,'Sí: como r≥0 siempre, el signo de x=r·cosθ depende sólo de cosθ, así que x>0 se traduce en cosθ>0, es decir θ∈(-π/2,π/2).')">cos θ > 0, es decir θ ∈ (-π/2, π/2)</div>
-            <div class="quiz-opt" onclick="miniQuizAnswer(this,false,'θ>0 no alcanza ni es lo correcto: por ejemplo θ=3π/4 es positivo pero ahí x=r·cos(3π/4)<0.')">θ &gt; 0</div>
+            <button type="button" class="quiz-opt" onclick="miniQuizAnswer(this,false,'r ya es siempre ≥0 por construcción: no es r el que aporta el signo de x, sino θ.')">r > 0</button>
+            <button type="button" class="quiz-opt" onclick="miniQuizAnswer(this,true,'Sí: como r≥0 siempre, el signo de x=r·cosθ depende sólo de cosθ, así que x>0 se traduce en cosθ>0, es decir θ∈(-π/2,π/2).')">cos θ > 0, es decir θ ∈ (-π/2, π/2)</button>
+            <button type="button" class="quiz-opt" onclick="miniQuizAnswer(this,false,'θ>0 no alcanza ni es lo correcto: por ejemplo θ=3π/4 es positivo pero ahí x=r·cos(3π/4)<0.')">θ &gt; 0</button>
           </div>
           <p class="mini-quiz-feedback" hidden></p>
         </div>
@@ -316,9 +316,9 @@
         <div class="mini-quiz">
           <p class="mini-quiz-q">¿Qué superficie es x² + y² = z² (con z pudiendo ser positivo o negativo)?</p>
           <div class="quiz-options">
-            <div class="quiz-opt" onclick="miniQuizAnswer(this,false,'A la esfera le falta un término independiente (algo como =R²) y le sobra un signo: acá los tres cuadrados están igualados entre sí, sin constante.')">Una esfera</div>
-            <div class="quiz-opt" onclick="miniQuizAnswer(this,true,'Correcto: sin término independiente y con z² (no z de grado 1), es un cono de doble hoja con vértice en el origen.')">Un cono de doble hoja con vértice en el origen</div>
-            <div class="quiz-opt" onclick="miniQuizAnswer(this,false,'En el paraboloide z aparece de grado 1 (z=x²+y²), no al cuadrado. Acá z está al cuadrado, como x e y.')">Un paraboloide</div>
+            <button type="button" class="quiz-opt" onclick="miniQuizAnswer(this,false,'A la esfera le falta un término independiente (algo como =R²) y le sobra un signo: acá los tres cuadrados están igualados entre sí, sin constante.')">Una esfera</button>
+            <button type="button" class="quiz-opt" onclick="miniQuizAnswer(this,true,'Correcto: sin término independiente y con z² (no z de grado 1), es un cono de doble hoja con vértice en el origen.')">Un cono de doble hoja con vértice en el origen</button>
+            <button type="button" class="quiz-opt" onclick="miniQuizAnswer(this,false,'En el paraboloide z aparece de grado 1 (z=x²+y²), no al cuadrado. Acá z está al cuadrado, como x e y.')">Un paraboloide</button>
           </div>
           <p class="mini-quiz-feedback" hidden></p>
         </div>
@@ -358,9 +358,9 @@
         <div class="mini-quiz">
           <p class="mini-quiz-q">Sólido descripto como "adentro de x²+y²+z²≤9" y "arriba de z=x²+y²" (paraboloide). ¿Qué buscás para armar los límites?</p>
           <div class="quiz-options">
-            <div class="quiz-opt" onclick="miniQuizAnswer(this,false,'Derivar no te da ninguna región: eso serviría para pendientes o rectas tangentes, no para encontrar dónde se cruzan dos superficies.')">Derivar ambas ecuaciones</div>
-            <div class="quiz-opt" onclick="miniQuizAnswer(this,true,'Exacto: igualando esfera y paraboloide encontrás la curva de intersección, que te da la frontera de la proyección sobre el plano xy.')">Igualar las dos superficies para hallar la curva de intersección</div>
-            <div class="quiz-opt" onclick="miniQuizAnswer(this,false,'Sumar las ecuaciones miembro a miembro no representa nada geométrico: no es una operación que tenga sentido para encontrar la intersección.')">Sumar las dos ecuaciones miembro a miembro</div>
+            <button type="button" class="quiz-opt" onclick="miniQuizAnswer(this,false,'Derivar no te da ninguna región: eso serviría para pendientes o rectas tangentes, no para encontrar dónde se cruzan dos superficies.')">Derivar ambas ecuaciones</button>
+            <button type="button" class="quiz-opt" onclick="miniQuizAnswer(this,true,'Exacto: igualando esfera y paraboloide encontrás la curva de intersección, que te da la frontera de la proyección sobre el plano xy.')">Igualar las dos superficies para hallar la curva de intersección</button>
+            <button type="button" class="quiz-opt" onclick="miniQuizAnswer(this,false,'Sumar las ecuaciones miembro a miembro no representa nada geométrico: no es una operación que tenga sentido para encontrar la intersección.')">Sumar las dos ecuaciones miembro a miembro</button>
           </div>
           <p class="mini-quiz-feedback" hidden></p>
         </div>
@@ -401,9 +401,9 @@
         <div class="mini-quiz">
           <p class="mini-quiz-q">Todas las estrategias del árbol responden, en el fondo, la misma pregunta. ¿Cuál es?</p>
           <div class="quiz-options">
-            <div class="quiz-opt" onclick="miniQuizAnswer(this,false,'El jacobiano importa para el cambio de variables, pero no tiene nada que ver con encontrar los límites de integración.')">¿Cuál es el jacobiano del cambio de variables?</div>
-            <div class="quiz-opt" onclick="miniQuizAnswer(this,true,'Ésa es. Eliminar variables, transitividad, dominio, parametrización, geometría e intersección son, todas, formas distintas de contestar exactamente esta pregunta.')">¿Qué debe cumplirse para que exista al menos un punto de la región?</div>
-            <div class="quiz-opt" onclick="miniQuizAnswer(this,false,'El orden de integración es una decisión de conveniencia práctica, posterior a saber cuáles son los límites.')">¿Cuál es el orden de integración más fácil?</div>
+            <button type="button" class="quiz-opt" onclick="miniQuizAnswer(this,false,'El jacobiano importa para el cambio de variables, pero no tiene nada que ver con encontrar los límites de integración.')">¿Cuál es el jacobiano del cambio de variables?</button>
+            <button type="button" class="quiz-opt" onclick="miniQuizAnswer(this,true,'Ésa es. Eliminar variables, transitividad, dominio, parametrización, geometría e intersección son, todas, formas distintas de contestar exactamente esta pregunta.')">¿Qué debe cumplirse para que exista al menos un punto de la región?</button>
+            <button type="button" class="quiz-opt" onclick="miniQuizAnswer(this,false,'El orden de integración es una decisión de conveniencia práctica, posterior a saber cuáles son los límites.')">¿Cuál es el orden de integración más fácil?</button>
           </div>
           <p class="mini-quiz-feedback" hidden></p>
         </div>

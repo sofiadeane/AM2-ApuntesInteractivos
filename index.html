@@ -715,32 +715,32 @@
     if(el) el.classList.toggle('minimized', examTimerMinimized);
   }
 
-  /* ================= FORMULARIO DE FEEDBACK -> GOOGLE FORMS =================
+
+/* ================= FORMULARIO DE FEEDBACK -> GOOGLE FORMS =================
      Para conectarlo a tu propio Google Form:
      1) Creá un Google Form con 3 preguntas: Nombre (texto, no obligatoria),
         Unidad/sección (desplegable) y Comentario (párrafo, obligatoria).
      2) En el Form, abrí el menú "⋮" -> "Obtener enlace para completar previamente",
         completá cualquier valor de prueba en cada campo y generá el enlace.
-     3) Ese enlace largo va a tener parámetros tipo "entry.123456789=algo" por cada
+     3) [EN RECURSOS] Ese enlace largo va a tener parámetros tipo "entry.123456789=algo" por cada
         pregunta: copiá esos "entry.XXXXXXXXX" y reemplazá los tres que puse abajo
         (entry.111111111, entry.222222222, entry.333333333) por los reales, en el
         mismo orden (nombre, unidad, comentario) tanto acá como en los name="" del HTML.
-     4) Reemplazá TU_FORM_ID_ACA por el ID de tu formulario (está en la URL del Form,
+     4) [EN INDEX] Reemplazá TU_FORM_ID_ACA por el ID de tu formulario (está en la URL del Form,
         entre /d/e/ y /viewform).
      5) Las respuestas van a aparecer solas en la hoja de cálculo de Respuestas del
         Form (Google Sheets). Si querés que además te lleguen por Gmail, en Sheets:
         Extensiones -> Apps Script, y armá un trigger "on form submit" que envíe un
         mail con MailApp.sendEmail() usando los datos de la fila nueva.
   ============================================================================ */
-  // Delegado en document (no getElementById directo) porque el formulario vive
-  // dentro de la sección "recursos", que se carga de forma perezosa con fetch().
+
   document.addEventListener('submit', function(e){
     if(!e.target.matches('#feedback-form')) return;
     e.preventDefault();
     const form = e.target;
     const status = document.getElementById('feedback-status');
     const data = new FormData(form);
-    fetch('https://docs.google.com/forms/d/e/TU_FORM_ID_ACA/formResponse', {
+    fetch('https://docs.google.com/forms/d/e/1FAIpQLSfZvAQ4XHOFLbQ3m8IqI-pM8KGDbogD3vkr3N_hYgtdnCUEhg/formResponse', {
       method: 'POST',
       mode: 'no-cors',
       body: data
