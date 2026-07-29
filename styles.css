@@ -130,6 +130,11 @@
   .jxg-viewer{ border:1px solid var(--grid); border-radius:12px; overflow:hidden; background:#fff; }
   .jxg-viewer .JXGtext{ font-family:'IBM Plex Mono', monospace; }
 
+  /* ---- Desarrollo en vivo de los exploradores (Green/Stokes/Gauss en u11): texto
+     preformateado que se recalcula cada vez que el alumno arrastra/mueve un slider. ---- */
+  .explorer-steps{ font-family:'IBM Plex Mono', monospace; font-size:12.5px; line-height:1.7; background:var(--paper); border:1px solid var(--grid); border-radius:8px; padding:12px 14px; margin:14px 0 0; white-space:pre-wrap; }
+  .explorer-steps b{ color:var(--ink); }
+
   .plan-heading{ font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:15px; color:var(--ink); margin:22px 24px 4px; padding:14px 0 0 12px; border-top:1px solid var(--grid); border-left:4px solid var(--panel-color, var(--ink)); }
   .plan-sub{ margin:0 24px 6px; font-size:13px; color:var(--ink-soft); font-style:italic; }
 
