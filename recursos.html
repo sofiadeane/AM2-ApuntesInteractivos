@@ -56,16 +56,35 @@
     </div>
   </div>
 
+
+  /* ================= FORMULARIO DE FEEDBACK -> GOOGLE FORMS =================
+     Para conectarlo a tu propio Google Form:
+     1) Creá un Google Form con 3 preguntas: Nombre (texto, no obligatoria),
+        Unidad/sección (desplegable) y Comentario (párrafo, obligatoria).
+     2) En el Form, abrí el menú "⋮" -> "Obtener enlace para completar previamente",
+        completá cualquier valor de prueba en cada campo y generá el enlace.
+     3) [EN RECURSOS] Ese enlace largo va a tener parámetros tipo "entry.123456789=algo" por cada
+        pregunta: copiá esos "entry.XXXXXXXXX" y reemplazá los tres que puse abajo
+        (entry.111111111, entry.222222222, entry.333333333) por los reales, en el
+        mismo orden (nombre, unidad, comentario) tanto acá como en los name="" del HTML.
+     4) [EN INDEX] Reemplazá TU_FORM_ID_ACA por el ID de tu formulario (está en la URL del Form,
+        entre /d/e/ y /viewform).
+     5) Las respuestas van a aparecer solas en la hoja de cálculo de Respuestas del
+        Form (Google Sheets). Si querés que además te lleguen por Gmail, en Sheets:
+        Extensiones -> Apps Script, y armá un trigger "on form submit" que envíe un
+        mail con MailApp.sendEmail() usando los datos de la fila nueva.
+  ============================================================================ */
+
   <p class="resource-category" style="background:#FFD23F; color:#1B2340;">¿Te sirvió esta guía?</p>
   <div class="feedback-box">
     <h3>Contanos qué mejorarías</h3>
     <p>Esta guía la hace un estudiante, para estudiantes. Si encontraste un error, te trabaste con algo, o tenés una idea para hacerla mejor, ¡es información buenísima! Dos minutos tuyos hoy le ahorran una tarde de bronca a alguien la próxima cuatrimestre.</p>
     <form id="feedback-form" class="feedback-form">
       <label for="fb-name">Nombre (opcional)</label>
-      <input type="text" id="fb-name" name="entry.111111111" placeholder="¿Cómo te llamamos?">
+      <input type="text" id="fb-name" name="entry.1134136967" placeholder="¿Cómo te llamamos?">
 
       <label for="fb-unit">¿Sobre qué unidad o sección es?</label>
-      <select id="fb-unit" name="entry.222222222">
+      <select id="fb-unit" name="entry.1498306478">
         <option value="">Elegí una opción</option>
         <option>General / toda la guía</option>
         <option>Unidad 1 (EDO)</option>
@@ -85,7 +104,7 @@
       </select>
 
       <label for="fb-msg">Tu comentario o crítica</label>
-      <textarea id="fb-msg" name="entry.333333333" rows="4" placeholder="Contame qué está mal, qué falta, o qué se podría explicar mejor..." required></textarea>
+      <textarea id="fb-msg" name="entry.2097220987" rows="4" placeholder="Contame qué está mal, qué falta, o qué se podría explicar mejor..." required></textarea>
 
       <button type="submit" class="feedback-submit">Enviar comentario →</button>
       <p class="feedback-status" id="feedback-status"></p>
