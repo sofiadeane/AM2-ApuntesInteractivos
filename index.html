@@ -14,7 +14,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/14.9.1/math.min.js" integrity="sha512-eNGG8Bb4cOLJMU+Mt29WWDCjUq0ERYeqdRWkdi+BF8VobaucqMYPPiBbjmA2DrUjUrT3QisFjDJJaJlzD7wdeg==" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jsxgraph/1.11.1/jsxgraphcore.js" integrity="sha512-XiU0KL+dC6s2gR2lJ6209bOtADTD2wy7i/VeSmJaooIsGVxGhs4qK193LVSrfXlehd26ngPWai2zFxmJbzAUTA==" crossorigin="anonymous"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jsxgraph/1.11.1/jsxgraph.css" integrity="sha512-lqa/hWy51n11JFpyM4r2JV4ewsV8P8wEIPp5s67eL79dS9wQm994qQaHz5wpiqztsLLrmJFQmthRew1erKcRyQ==" crossorigin="anonymous">
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
 
@@ -312,7 +312,7 @@
   // Se suma como query param a los fetch() de secciones para evitar que el navegador
   // sirva una versión vieja cacheada de un *.html cuando se edita el contenido.
   // Subir este número cada vez que cambie el contenido de alguna sección.
-  const ASSET_VERSION = 6;
+  const ASSET_VERSION = 7;
 
   const unitPanels = {
     u1: ['separables','lineal','familia'],
@@ -880,10 +880,25 @@
         applet.evalCommand('cubo=Cube((0,0,0),(L,0,0),(L,L,0))');
         const fluxEl = document.getElementById('u11-gauss-flux');
         const divEl = document.getElementById('u11-gauss-div');
+        const stepsEl = document.getElementById('ggb-u11-gauss-steps');
         function update(){
-          const val = (3 * Math.pow(applet.getValue('L'), 3)).toFixed(2);
+          const L = applet.getValue('L');
+          const l3 = Math.pow(L, 3);
+          const val = (3 * l3).toFixed(2);
           fluxEl.textContent = 'Flujo: ' + val;
           divEl.textContent = '3·Volumen(V): ' + val;
+          // Desarrollo en vivo: en vez de aplicar Gauss directo, sumamos las 6 caras
+          // del cubo a mano (f=(x,y,z)) para que se vea POR QUÉ conviene el teorema:
+          // 3 caras aportan 0 (la coordenada que las define vale 0 ahí) y las otras 3
+          // aportan L·L²=L³ cada una.
+          stepsEl.innerHTML =
+            '<b>Flujo ∯f·dσ (sumando las 6 caras del cubo, f=(x,y,z)):</b>\n'+
+            ' x=0: ∬(-x)dA = 0      x='+L.toFixed(2)+': ∬(x)dA = '+L.toFixed(2)+'·'+L.toFixed(2)+'² = '+l3.toFixed(2)+'\n'+
+            ' y=0: ∬(-y)dA = 0      y='+L.toFixed(2)+': ∬(y)dA = '+L.toFixed(2)+'·'+L.toFixed(2)+'² = '+l3.toFixed(2)+'\n'+
+            ' z=0: ∬(-z)dA = 0      z='+L.toFixed(2)+': ∬(z)dA = '+L.toFixed(2)+'·'+L.toFixed(2)+'² = '+l3.toFixed(2)+'\n'+
+            ' Flujo total = 0+'+l3.toFixed(2)+'+0+'+l3.toFixed(2)+'+0+'+l3.toFixed(2)+' = '+(3*l3).toFixed(2)+
+            '\n\n<b>∭V div(f) dV (div(f)=1+1+1=3, constante):</b>\n'+
+            ' = 3·Volumen(V) = 3·'+L.toFixed(2)+'³ = 3·'+l3.toFixed(2)+' = '+(3*l3).toFixed(2);
         }
         applet.registerObjectUpdateListener('L', update);
         update();
@@ -955,6 +970,36 @@
         board.create('text', [-4.7, 4.0, function(){
           return 'Área ∬1 dA: ' + poly.Area().toFixed(2);
         }], {fontSize:13, cssStyle:'font-family:IBM Plex Mono,monospace;'});
+
+        // Desarrollo en vivo de las dos integrales, lado por lado (mismos términos
+        // que usa circulacion()/poly.Area() por dentro, pero mostrados paso a paso
+        // para que se vea DE DÓNDE sale cada número, no sólo el resultado final).
+        const stepsEl = document.getElementById('jxg-u11-green-steps');
+        const nombres = ['A','B','C','D'];
+        function renderSteps(){
+          const pts = [a, b, c, d];
+          const terms = pts.map(function(p1, i){
+            const p2 = pts[(i+1)%pts.length];
+            return p1.X()*p2.Y() - p2.X()*p1.Y();
+          });
+          const sum = terms.reduce(function(s,t){ return s+t; }, 0);
+          const circLines = terms.map(function(t, i){
+            const p1 = pts[i], p2 = pts[(i+1)%pts.length];
+            const n1 = nombres[i], n2 = nombres[(i+1)%pts.length];
+            return ' '+n1+'→'+n2+': (x'+n1+'·y'+n2+' − x'+n2+'·y'+n1+')/2 = ('+
+              p1.X().toFixed(1)+'·'+p2.Y().toFixed(1)+' − '+p2.X().toFixed(1)+'·'+p1.Y().toFixed(1)+
+              ')/2 = '+(t/2).toFixed(2);
+          }).join('\n');
+          const circTotal = terms.map(function(t){ return (t/2).toFixed(2); }).join(' + ');
+          stepsEl.innerHTML =
+            '<b>Desarrollo de ∮f·ds (truco de Green, lado por lado):</b>\n'+circLines+
+            '\n ∮f·ds = '+circTotal+' = '+(sum/2).toFixed(2)+
+            '\n\n<b>Desarrollo de ∬D 1 dA (shoelace, mismos vértices):</b>\n'+
+            ' Área = ½·|Σ(xi·yi+1 − xi+1·yi)| = ½·|'+terms.map(function(t){return t.toFixed(2);}).join(' + ')+'|'+
+            '\n Área = ½·|'+sum.toFixed(2)+'| = '+Math.abs(sum/2).toFixed(2);
+        }
+        board.on('update', renderSteps);
+        renderSteps();
       }
     },
     'u11-stokes': {
@@ -978,6 +1023,26 @@
         board.create('text', [-3.4, -3.1, function(){
           return 'Flujo rot(f): ' + value().toFixed(2);
         }], {fontSize:13, cssStyle:'font-family:IBM Plex Mono,monospace;'});
+
+        // Desarrollo en vivo: la parametrización en σ ya cancela todo salvo el
+        // término en R⁴ (se ve en el ejemplo resuelto de arriba), así que lo único
+        // que cambia con el slider es el R que se sustituye en cada paso final.
+        const stepsEl = document.getElementById('jxg-u11-stokes-steps');
+        function renderSteps(){
+          const r = R.Value();
+          const r4 = Math.pow(r, 4);
+          stepsEl.innerHTML =
+            '<b>Desarrollo de ∮f·ds (parametrizando y=R·cosσ, z=R·senσ, σ∈[0,2π]):</b>\n'+
+            ' Como x=2 es constante (dx=0), sólo quedan los términos con dy y dz.\n'+
+            ' Al integrar en σ, todos los términos se cancelan salvo uno en R⁴·cos²σ·sen²σ.\n'+
+            ' ∮f·ds = R⁴·∫₀^{2π} cos²σsen²σ dσ = R⁴·(π/4)\n'+
+            ' = '+r.toFixed(2)+'⁴ · π/4 = '+r4.toFixed(2)+' · π/4 = '+(r4*Math.PI/4).toFixed(2)+
+            '\n\n<b>Desarrollo de ∬S rot(f)·dσ (n=(1,0,0), sólo cuenta z²; polares ρ,σ):</b>\n'+
+            ' ∬z² dA = ∫₀^{2π}∫₀^R ρ³sen²σ dρ dσ = (R⁴/4)·π\n'+
+            ' = ('+r.toFixed(2)+'⁴/4) · π = ('+r4.toFixed(2)+'/4) · π = '+(r4/4*Math.PI).toFixed(2);
+        }
+        board.on('update', renderSteps);
+        renderSteps();
       }
     }
   };
